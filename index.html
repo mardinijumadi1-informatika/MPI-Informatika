@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Topologi Star</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .mockup-container {
+            width: 100%;
+            max-width: 1280px; 
+            aspect-ratio: 16 / 9;
+            background-color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
+            color: #ffffff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        .header h1 {
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .school-info {
+            text-align: right;
+        }
+
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            border-right: 3px solid #cbd5e1;
+            background-color: #f8fafc;
+        }
+
+        .navigation {
+            display: flex;
+            background-color: #e2e8f0;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 15px 5px;
+            border: none;
+            background: none;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            text-align: center;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-btn:hover {
+            background-color: #cbd5e1;
+            color: #1e3a8a;
+        }
+
+        .nav-btn.active {
+            background-color: #ffffff;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .dynamic-content {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            color: #334155;
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #1e3a8a;
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        p, li {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .quiz-container {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .option-label {
+            display: block;
+            background-color: #f1f5f9;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #e2e8f0;
+        }
+
+        .footer-identity {
+            padding: 12px 25px;
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            border-top: 1px solid #334155;
+        }
+
+        .footer-identity strong {
+            color: #f8fafc;
+        }
+
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            background-color: #1e293b;
+        }
+
+        .right-panel iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mockup-container">
+        <div class="header">
+            <div>
+                <h1>Topologi Jaringan (Topologi Star)</h1>
+                <p>Informatika Kelas XI SMA | Fase F</p>
+            </div>
+            <div class="school-info">
+                <strong>SMA Negeri 1 Tarakan</strong>
+                <p>Kalimantan Utara</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="navigation">
+                    <button class="nav-btn active" onclick="switchTab('tujuan')">🎯 Tujuan Pembelajaran</button>
+                    <button class="nav-btn" onclick="switchTab('materi')">📖 Uraian Materi</button>
+                    <button class="nav-btn" onclick="switchTab('evaluasi')">📝 10 Soal Evaluasi</button>
+                </div>
+                
+                <div class="dynamic-content">
+                    <div id="tujuan" class="content-section active">
+                        <h2>Tujuan Pembelajaran (TP)</h2>
+                        <p>Setelah mengikuti sesi pembelajaran mandiri menggunakan media interaktif ini, diharapkan:</p>
+                        <ol>
+                            <li>Peserta didik mampu menganalisis karakteristik dan prinsip kerja Topologi Star pada jaringan lokal (LAN) Fase F dengan benar.</li>
+                            <li>Peserta didik mampu mengidentifikasi komponen perangkat keras utama (Hub/Switch, Kabel UTP, RJ-45) dalam Topologi Star secara mandiri.</li>
+                            <li>Peserta didik mampu mengevaluasi kelebihan dan kelemahan Topologi Star secara kritis melalui pengamatan simulasi.</li>
+                        </ol>
+                        <p style="margin-top: 20px; background-color: #eff6ff; padding: 10px; border-left: 4px solid #3b82f6; border-radius: 4px;">
+                            <strong>Petunjuk Kerja:</strong> Baca uraian materi di tab kedua, lalu amati dan mainkan simulasi 3D/AR di sebelah kanan layar untuk memperkuat pemahaman Anda sebelum mengisi soal evaluasi.
+                        </p>
+                    </div>
+
+                    <div id="materi" class="content-section">
+                        <h2>Uraian Materi: Topologi Star</h2>
+                        <p><strong>1. Definisi</strong><br>Topologi Star (Bintang) merupakan bentuk struktur jaringan di mana setiap komputer klien (*node*) terhubung langsung ke satu perangkat pusat pengendali yang disebut <strong>Hub</strong> atau <strong>Switch</strong> menggunakan kabel terpisah.</p>
+                        
+                        <p><strong>2. Karakteristik Utama</strong></p>
+                        <ul>
+                            <li>Setiap *node* berkomunikasi secara langsung dengan central node (Switch).</li>
+                            <li>Tingkat keamanan data cukup tinggi karena data dikirim langsung ke port tujuan.</li>
+                            <li>Sangat mudah menambah komputer baru tanpa mengganggu aktivitas jaringan yang sedang berjalan.</li>
+                        </ul>
+
+                        <p><strong>3. Kelebihan & Kekurangan</strong></p>
+                        <ul>
+                            <li><span style="color: #16a34a; font-weight: bold;">Kelebihan:</span> Jika salah satu kabel klien putus, komputer lain tidak akan terganggu. Kerusakan juga sangat mudah dideteksi.</li>
+                            <li><span style="color: #dc2626; font-weight: bold;">Kekurangan:</span> Sangat tergantung pada perangkat pusat. Jika Switch/Hub utama rusak total, seluruh jaringan di sekolah otomatis mati (*down*).</li>
+                        </ul>
+                    </div>
+
+                    <div id="evaluasi" class="content-section">
+                        <h2>10 Soal Evaluasi</h2>
+                        
+                        <div class="quiz-container">
+                            <p><strong>1. Perangkat keras yang bertindak sebagai pusat pengatur lalu lintas data pada Topologi Star adalah...</strong></p>
+                            <label class="option-label"><input type="radio" name="q1"> A. Router</label>
+                            <label class="option-label"><input type="radio" name="q1"> B. Hub atau Switch</label>
+                            <label class="option-label"><input type="radio" name="q1"> C. NIC (Network Interface Card)</label>
+                            <label class="option-label"><input type="radio" name="q1"> D. Modem ADSL</label>
+                            <label class="option-label"><input type="radio" name="q1"> E. Repeater</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>2. Jika satu kabel konektor pada komputer klien di Topologi Star terputus, apa yang terjadi pada komputer klien lainnya?</strong></p>
+                            <label class="option-label"><input type="radio" name="q2"> A. Seluruh jaringan mati total</label>
+                            <label class="option-label"><input type="radio" name="q2"> B. Komputer lain tetap berfungsi normal</label>
+                            <label class="option-label"><input type="radio" name="q2"> C. Kecepatan data komputer lain menurun</label>
+                            <label class="option-label"><input type="radio" name="q2"> D. Server memformat sistem otomatis</label>
+                            <label class="option-label"><input type="radio" name="q2"> E. Terjadi tabrakan data (collision)</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>3. Jenis kabel dan konektor yang paling umum digunakan untuk membangun Topologi Star di lab komputer saat ini adalah...</strong></p>
+                            <label class="option-label"><input type="radio" name="q3"> A. Kabel Coaxial dan Konektor BNC</label>
+                            <label class="option-label"><input type="radio" name="q3"> B. Kabel UTP dan Konektor RJ-45</label>
+                            <label class="option-label"><input type="radio" name="q3"> C. Kabel Fiber Optic dan Konektor ST</label>
+                            <label class="option-label"><input type="radio" name="q3"> D. Kabel Telepon dan Konektor RJ-11</label>
+                            <label class="option-label"><input type="radio" name="q3"> E. Kabel Twinaxial dan Konektor T</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>4. Mengapa penggunaan Switch dinilai lebih baik dan efisien daripada Hub pada instalasi Topologi Star?</strong></p>
+                            <label class="option-label"><input type="radio" name="q4"> A. Karena Switch harganya jauh lebih murah</label>
+                            <label class="option-label"><input type="radio" name="q4"> B. Karena Switch tidak membutuhkan daya listrik</label>
+                            <label class="option-label"><input type="radio" name="q4"> C. Karena Switch dapat menyaring data berdasarkan MAC Address</label>
+                            <label class="option-label"><input type="radio" name="q4"> D. Karena Switch memancarkan sinyal Wi-Fi lebih luas</label>
+                            <label class="option-label"><input type="radio" name="q4"> E. Karena Switch hanya bisa terhubung ke satu komputer</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>5. Manakah di bawah ini yang merupakan kelemahan paling utama dari Topologi Star?</strong></p>
+                            <label class="option-label"><input type="radio" name="q5"> A. Sangat sulit mendeteksi titik kerusakan kabel</label>
+                            <label class="option-label"><input type="radio" name="q5"> B. Jika perangkat pusat (Switch/Hub) rusak, seluruh jaringan lumpuh</label>
+                            <label class="option-label"><input type="radio" name="q5"> C. Memerlukan terminator di setiap ujung kabel utama</label>
+                            <label class="option-label"><input type="radio" name="q5"> D. Proses penambahan komputer baru sangat rumit</label>
+                            <label class="option-label"><input type="radio" name="q5"> E. Kecepatan transfer data dibatasi panjang kabel</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>6. Jika ingin menambah komputer klien baru pada Topologi Star, tindakan yang tepat adalah...</strong></p>
+                            <label class="option-label"><input type="radio" name="q6"> A. Mematikan seluruh jaringan terlebih dahulu</label>
+                            <label class="option-label"><input type="radio" name="q6"> B. Menghubungkan langsung komputer baru ke port Switch yang masih kosong</label>
+                            <label class="option-label"><input type="radio" name="q6"> C. Mengubah seluruh struktur jaringan menjadi topologi bus</label>
+                            <label class="option-label"><input type="radio" name="q6"> D. Memasang perangkat keras router baru</label>
+                            <label class="option-label"><input type="radio" name="q6"> E. Membuka pelindung kabel utama</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>7. Karakteristik utama aliran data pada Topologi Star yang membedakannya dengan Topologi Bus adalah...</strong></p>
+                            <label class="option-label"><input type="radio" name="q7"> A. Data mengalir secara estafet dari satu komputer ke komputer lain</label>
+                            <label class="option-label"><input type="radio" name="q7"> B. Data dikirimkan secara melingkar membentuk cincin</label>
+                            <label class="option-label"><input type="radio" name="q7"> C. Data harus melewati perangkat pusat terlebih dahulu</label>
+                            <label class="option-label"><input type="radio" name="q7"> D. Data langsung dikirim tanpa melalui media kabel</label>
+                            <label class="option-label"><input type="radio" name="q7"> E. Data dikirimkan secara acak tanpa IP Address</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>8. Komponen pada komputer yang berfungsi sebagai tempat menancapkan konektor RJ-45 dinamakan...</strong></p>
+                            <label class="option-label"><input type="radio" name="q8"> A. Power Supply</label>
+                            <label class="option-label"><input type="radio" name="q8"> B. Processor</label>
+                            <label class="option-label"><input type="radio" name="q8"> C. Sound Card</label>
+                            <label class="option-label"><input type="radio" name="q8"> D. LAN Card / NIC</label>
+                            <label class="option-label"><input type="radio" name="q8"> E. VGA Card</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>9. Istilah "Central Node" dalam konsep dasar susunan materi jaringan komputer ini merujuk kepada...</strong></p>
+                            <label class="option-label"><input type="radio" name="q9"> A. Komputer klien yang paling cepat</label>
+                            <label class="option-label"><input type="radio" name="q9"> B. Kabel utama yang membentang</label>
+                            <label class="option-label"><input type="radio" name="q9"> C. Perangkat keras penghubung pusat (Hub/Switch)</label>
+                            <label class="option-label"><input type="radio" name="q9"> D. Pengguna/User yang sedang aktif</label>
+                            <label class="option-label"><input type="radio" name="q9"> E. Penyedia layanan internet (ISP)</label>
+                        </div>
+
+                        <div class="quiz-container">
+                            <p><strong>10. Lampu indikator pada salah satu port Switch mati, namun port lainnya menyala normal. Berarti kerusakan terjadi pada...</strong></p>
+                            <label class="option-label"><input type="radio" name="q10"> A. Terjadi gangguan pada seluruh sistem operasi jaringan</label>
+                            <label class="option-label"><input type="radio" name="q10"> B. Switch terbakar dan harus diganti baru semuanya</label>
+                            <label class="option-label"><input type="radio" name="q10"> C. Jalur kabel atau NIC komputer klien yang terhubung ke port tersebut</label>
+                            <label class="option-label"><input type="radio" name="q10"> D. Server pusat terkena serangan virus siber</label>
+                            <label class="option-label"><input type="radio" name="q10"> E. Arus listrik di sekolah padam total</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-identity">
+                    Penyusun: <strong>Mardini, S.Kom, M.Pd</strong> | SMA Negeri 1 Tarakan
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <iframe src="https://app-edu.assemblrworld.com/id/creation/-U4TR9ejuamJY5G5sq6i" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
